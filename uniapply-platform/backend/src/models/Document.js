@@ -9,10 +9,15 @@ const Document = sequelize.define('Document', {
     },
     applicationId: {
         type: DataTypes.UUID,
-        allowNull: false,
+        allowNull: true,
+    },
+    studentId: {
+        type: DataTypes.UUID,
+        allowNull: true, // Allow null temporarily for migration if needed, otherwise false. 
+        // Setting to true to avoid "column cannot be null" error on existing rows during alter
     },
     type: {
-        type: DataTypes.STRING, // e.g., 'AADHAR', 'MARKSHEET_10', 'MARKSHEET_12'
+        type: DataTypes.STRING,
         allowNull: false,
     },
     url: {
@@ -24,7 +29,7 @@ const Document = sequelize.define('Document', {
         defaultValue: 'PENDING',
     },
     aiData: {
-        type: DataTypes.JSONB, // Store extracted data from AI
+        type: DataTypes.JSONB,
         allowNull: true,
     },
     adminComments: {

@@ -26,8 +26,12 @@ const connectDB = async () => {
     try {
         await sequelize.authenticate();
         console.log('Database connected successfully.');
-        // await sequelize.sync({ alter: true }); // Updates schema 
-        await sequelize.sync();
+
+        // Disable foreign key checks for SQLite to allow schema updates
+        await sequelize.query('PRAGMA foreign_keys = OFF;');
+        await sequelize.sync({ alter: true }); // Updates schema 
+        await sequelize.query('PRAGMA foreign_keys = ON;');
+
     } catch (error) {
         console.error('Unable to connect to the database:', error);
     }

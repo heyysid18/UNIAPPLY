@@ -29,7 +29,8 @@ export const appAPI = {
     }),
     getAll: () => api.get('/applications'),
     updateStatus: (id: string, status: string) => api.put(`/applications/${id}/status`, { status }),
-    addNote: (id: string, content: string) => api.post(`/applications/${id}/notes`, { content })
+    addNote: (id: string, content: string) => api.post(`/applications/${id}/notes`, { content }),
+    withdraw: (id: string) => api.post(`/applications/${id}/withdraw`)
 };
 
 export const ticketAPI = {

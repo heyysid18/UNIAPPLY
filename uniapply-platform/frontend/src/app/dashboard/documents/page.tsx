@@ -5,7 +5,8 @@ import { appAPI } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { FileText, Download, Upload, CheckCircle, AlertCircle, Clock } from "lucide-react";
+import { FileText, Download, Upload, CheckCircle, AlertCircle, Clock, Plus } from "lucide-react";
+import Link from "next/link";
 
 export default function MyDocumentsPage() {
     const [documents, setDocuments] = useState<any[]>([]);
@@ -44,9 +45,16 @@ export default function MyDocumentsPage() {
 
     return (
         <div className="p-8 max-w-7xl mx-auto space-y-8">
-            <div>
-                <h1 className="text-3xl font-bold text-slate-100">My Documents</h1>
-                <p className="text-slate-400 mt-1">Manage and track the status of your uploaded documents.</p>
+            <div className="flex justify-between items-center">
+                <div>
+                    <h1 className="text-3xl font-bold text-slate-100">My Documents</h1>
+                    <p className="text-slate-400 mt-1">Manage and track the status of your uploaded documents.</p>
+                </div>
+                <Link href="/dashboard/documents/upload">
+                    <Button>
+                        <Plus className="w-4 h-4 mr-2" /> Upload Document
+                    </Button>
+                </Link>
             </div>
 
             {loading ? (

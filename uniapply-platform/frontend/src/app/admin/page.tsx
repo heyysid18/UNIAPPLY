@@ -92,7 +92,10 @@ export default function AdminDashboard() {
                         </p>
                     </CardContent>
                 </Card>
-                <Card className="glass-card border-slate-200/10">
+                <Card
+                    className="glass-card border-slate-200/10 cursor-pointer hover:bg-white/5 transition-colors"
+                    onClick={() => router.push('/admin/reviews')}
+                >
                     <CardHeader className="pb-2 flex flex-row items-center justify-between">
                         <CardTitle className="text-sm font-medium text-slate-500">Pending Reviews</CardTitle>
                         <FileText className="w-4 h-4 text-slate-400" />

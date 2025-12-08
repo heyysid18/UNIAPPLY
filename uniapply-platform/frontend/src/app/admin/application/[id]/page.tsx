@@ -12,14 +12,20 @@ import axios from "axios";
 
 import { use } from "react";
 
-export default function AdminApplicationReview({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = use(params);
+import { useParams } from "next/navigation";
+
+export default function AdminApplicationReview() {
+    const params = useParams();
+    // In Next js 15, useParams returns params object directly (or proxies).
+    // It is safe to access properties.
+    const id = params?.id as string;
     const [application, setApplication] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [actionLoading, setActionLoading] = useState<string | null>(null);
     const [comments, setComments] = useState<{ [key: string]: string }>({});
 
     const fetchApp = async () => {
+        if (!id) return;
         try {
             const token = localStorage.getItem("token");
             const { data } = await axios.get(`http://localhost:5000/api/applications/${id}`, {
@@ -141,13 +147,28 @@ export default function AdminApplicationReview({ params }: { params: Promise<{ i
                                 </div>
                                 <div className="space-y-4">
                                     <div>
-                                        <h4 className="font-semibold mb-2 text-slate-200">AI Analysis</h4>
-                                        <div className="bg-indigo-500/10 p-3 rounded-lg text-sm text-indigo-300 border border-indigo-500/20">
-                                            <p className="font-semibold mb-1">Confidence Score: <span className="text-emerald-400">98%</span></p>
-                                            <ul className="list-disc list-inside space-y-1 text-slate-300">
-                                                <li>Extracted Name: Matches</li>
-                                                <li>ID Number: Valid Format</li>
-                                            </ul>
+                                        <h4 className="font-semibold mb-2 text-slate-200">AI Extracted Data</h4>
+                                        <div className="bg-indigo-500/10 p-4 rounded-lg text-sm text-indigo-300 border border-indigo-500/20 space-y-2">
+                                            {doc.aiData ? (
+                                                <>
+                                                    <div className="flex justify-between items-center mb-2 border-b border-indigo-500/20 pb-2">
+                                                        <span className="text-xs text-slate-400">Confidence:</span>
+                                                        <span className="text-emerald-400 font-bold">{Math.round(doc.aiData.confidence * 100) || 90}%</span>
+                                                    </div>
+                                                    <div className="grid grid-cols-2 gap-2">
+                                                        {Object.entries(doc.aiData).map(([key, value]: [string, any]) => (
+                                                            !['confidence', 'extractionDate', 'mock'].includes(key) && (
+                                                                <div key={key} className="col-span-2 sm:col-span-1">
+                                                                    <p className="text-xs text-slate-400 uppercase tracking-wider">{key.replace(/_/g, ' ')}</p>
+                                                                    <p className="text-sm text-slate-200 font-medium truncate">{String(value)}</p>
+                                                                </div>
+                                                            )
+                                                        ))}
+                                                    </div>
+                                                </>
+                                            ) : (
+                                                <p className="text-slate-400">No AI data extracted.</p>
+                                            )}
                                         </div>
                                     </div>
 

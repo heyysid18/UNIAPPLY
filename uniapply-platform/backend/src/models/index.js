@@ -4,6 +4,7 @@ const Application = require('./Application');
 const Document = require('./Document');
 const Ticket = require('./Ticket');
 const InternalNote = require('./InternalNote');
+const DocumentConfig = require('./DocumentConfig');
 
 // Relationships
 User.hasMany(Application, { foreignKey: 'studentId' });
@@ -11,6 +12,9 @@ Application.belongsTo(User, { foreignKey: 'studentId' });
 
 Application.hasMany(Document, { foreignKey: 'applicationId' });
 Document.belongsTo(Application, { foreignKey: 'applicationId' });
+
+User.hasMany(Document, { foreignKey: 'studentId' });
+Document.belongsTo(User, { foreignKey: 'studentId' });
 
 User.hasMany(Ticket, { foreignKey: 'userId' });
 Ticket.belongsTo(User, { foreignKey: 'userId' });
@@ -27,5 +31,6 @@ module.exports = {
     Application,
     Document,
     Ticket,
-    InternalNote
+    InternalNote,
+    DocumentConfig
 };

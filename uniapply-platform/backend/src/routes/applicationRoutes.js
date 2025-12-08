@@ -7,6 +7,7 @@ router.post('/', verifyToken, applicationController.createApplication);
 router.get('/my', verifyToken, applicationController.getMyApplications);
 router.get('/:id', verifyToken, applicationController.getApplicationById);
 router.post('/:id/submit', verifyToken, applicationController.submitApplication);
+router.post('/:id/withdraw', verifyToken, applicationController.withdrawApplication);
 
 // Admin Routes
 router.get('/', [verifyToken, isAdmin], applicationController.getAllApplications); // Filter?
